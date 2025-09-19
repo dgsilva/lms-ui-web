@@ -1,0 +1,68 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <h1>Dashboard - LMS</h1>
+    <div class="user-info">
+      <span>Bem-vindo, {{ user?.primeiroNome }} {{ user?.ultimoNome }}</span>
+      <span *ngIf="isAdmin" class="admin-badge">👑 ADMIN</span>
+      <button class="logout-btn" (click)="onLogout()">Sair</button>
+    </div>
+  </header>
+
+  <div class="dashboard-content">
+    <div class="quick-actions">
+      <h2>Ações Rápidas</h2>
+      <div class="action-buttons">
+        <button class="action-btn" (click)="onEnrollInCourses()">
+          <i class="icon">📚</i>
+          <span>Matricular em Cursos</span>
+        </button>
+        
+        <button class="action-btn" *ngIf="isAdmin" (click)="onManageCourses()">
+          <i class="icon">⚙️</i>
+          <span>Gerenciar Cursos</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="courses-section">
+      <h2>Meus Cursos</h2>
+      <div class="courses-grid" *ngIf="enrolledCourses.length > 0; else noCourses">
+        <div class="course-card" *ngFor="let matricula of enrolledCourses">
+          <h3>{{ matricula.curso?.nome }}</h3>
+          <p>{{ matricula.curso?.descricao }}</p>
+          <div class="course-dates">
+            <span>Início: {{ matricula.curso?.dataInicio | date:'dd/MM/yyyy' }}</span>
+            <span>Fim: {{ matricula.curso?.dataFim | date:'dd/MM/yyyy' }}</span>
+            <span>Status: {{ matricula.status }}</span>
+          </div>
+          <button class="view-tasks-btn" (click)="onViewTasks(matricula.curso?.id!)">
+            Ver Tarefas
+          </button>
+        </div>
+      </div>
+      
+      <ng-template #noCourses>
+        <div class="no-courses">
+          <p>Você não está matriculado em nenhum curso ainda.</p>
+          <button class="enroll-btn" (click)="onEnrollInCourses()">
+            Matricular em Cursos
+          </button>
+        </div>
+      </ng-template>
+    </div>
+
+    <div class="available-courses-section" *ngIf="availableCourses.length > 0">
+      <h2>Cursos Disponíveis</h2>
+      <div class="courses-grid">
+        <div class="course-card" *ngFor="let course of availableCourses">
+          <h3>{{ course.nome }}</h3>
+          <p>{{ course.descricao }}</p>
+          <div class="course-dates">
+            <span>Início: {{ course.dataInicio | date:'dd/MM/yyyy' }}</span>
+            <span>Fim: {{ course.dataFim | date:'dd/MM/yyyy' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

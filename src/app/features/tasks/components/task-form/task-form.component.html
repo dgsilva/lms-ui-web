@@ -1,0 +1,87 @@
+<div class="task-form">
+  <h3>{{ task ? 'Editar Tarefa' : 'Registrar Nova Tarefa' }}</h3>
+
+  <form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="data">Data</label>
+      <input
+        type="date"
+        id="data"
+        formControlName="data"
+        class="form-control"
+        [max]="todayDate"
+        [class.is-invalid]="taskForm.get('data')?.invalid && taskForm.get('data')?.touched"
+      >
+      <div class="invalid-feedback" *ngIf="taskForm.get('data')?.errors?.['required'] && taskForm.get('data')?.touched">
+        Data é obrigatória
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="categoria">Categoria</label>
+      <select
+        id="categoria"
+        formControlName="categoria"
+        class="form-control"
+        [class.is-invalid]="taskForm.get('categoria')?.invalid && taskForm.get('categoria')?.touched"
+      >
+        <option value="">Selecione uma categoria</option>
+        <option *ngFor="let category of categories" [value]="category">
+          {{ category }}
+        </option>
+      </select>
+      <div class="invalid-feedback" *ngIf="taskForm.get('categoria')?.errors?.['required'] && taskForm.get('categoria')?.touched">
+        Categoria é obrigatória
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="descricao">Descrição</label>
+      <textarea
+        id="descricao"
+        formControlName="descricao"
+        class="form-control"
+        rows="4"
+        [class.is-invalid]="taskForm.get('descricao')?.invalid && taskForm.get('descricao')?.touched"
+      ></textarea>
+      <div class="invalid-feedback" *ngIf="taskForm.get('descricao')?.errors?.['required'] && taskForm.get('descricao')?.touched">
+        Descrição é obrigatória
+      </div>
+      <div class="invalid-feedback" *ngIf="taskForm.get('descricao')?.errors?.['minlength'] && taskForm.get('descricao')?.touched">
+        Descrição deve ter pelo menos 10 caracteres
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="tempoGasto">Tempo Gasto</label>
+      <select
+        id="tempoGasto"
+        formControlName="tempoGasto"
+        class="form-control"
+        [class.is-invalid]="taskForm.get('tempoGasto')?.invalid && taskForm.get('tempoGasto')?.touched"
+      >
+        <option value="">Selecione o tempo gasto</option>
+        <option *ngFor="let time of validTimeIntervals" [value]="time">
+          {{ time }}
+        </option>
+      </select>
+      <div class="invalid-feedback" *ngIf="taskForm.get('tempoGasto')?.errors?.['required'] && taskForm.get('tempoGasto')?.touched">
+        Tempo gasto é obrigatório
+      </div>
+      <div class="invalid-feedback" *ngIf="taskForm.get('tempoGasto')?.errors?.['pattern'] && taskForm.get('tempoGasto')?.touched">
+        Selecione um intervalo de tempo válido
+      </div>
+    </div>
+
+    <div class="alert alert-danger" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" (click)="onCancel()">Cancelar</button>
+      <button type="submit" class="btn btn-primary" [disabled]="taskForm.invalid">
+        {{ task ? 'Atualizar' : 'Salvar' }} Tarefa
+      </button>
+    </div>
+  </form>
+</div>

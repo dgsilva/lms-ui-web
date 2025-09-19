@@ -1,0 +1,27 @@
+<div class="course-list-container">
+  <div class="header">
+    <h2>Cursos Disponíveis</h2>
+    <button *ngIf="isAdmin" class="btn btn-primary" (click)="onNew()">
+      Criar Novo Curso
+    </button>
+  </div>
+
+  <div class="courses-grid">
+    <div *ngFor="let course of courses" class="course-card">
+      <h3>{{ course.nome }}</h3>
+      <p>{{ course.descricao }}</p>
+      <div class="course-dates">
+        <p><strong>Data de Início:</strong> {{ course.dataInicio | date:'dd/MM/yyyy' }}</p>
+        <p><strong>Data de Fim:</strong> {{ course.dataFim | date:'dd/MM/yyyy' }}</p>
+      </div>
+      <div class="course-actions" *ngIf="isAdmin">
+        <button class="btn btn-secondary" (click)="onEdit(course.id!)">Editar</button>
+        <button class="btn btn-danger" (click)="onDelete(course.id!)">Excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="courses.length === 0" class="no-courses">
+    <p>Nenhum curso disponível no momento.</p>
+  </div>
+</div>

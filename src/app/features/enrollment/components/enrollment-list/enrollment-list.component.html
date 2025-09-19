@@ -1,0 +1,61 @@
+<div class="enrollment-container">
+  <div class="enrolled-courses">
+    <h2>Meus Cursos Matriculados</h2>
+    
+    <div class="courses-grid" *ngIf="enrolledCourses.length > 0">
+      <div *ngFor="let matricula of enrolledCourses" class="course-card enrolled">
+        <h3>{{ matricula.curso?.nome }}</h3>
+        <p>{{ matricula.curso?.descricao }}</p>
+        <div class="course-dates">
+          <p><strong>Data de Início:</strong> {{ matricula.curso?.dataInicio | date:'dd/MM/yyyy' }}</p>
+          <p><strong>Data de Fim:</strong> {{ matricula.curso?.dataFim | date:'dd/MM/yyyy' }}</p>
+          <p><strong>Data de Matrícula:</strong> {{ matricula.dataMatricula | date:'dd/MM/yyyy' }}</p>
+          <p><strong>Status:</strong> {{ matricula.status }}</p>
+        </div>
+        <div class="course-actions">
+          <a [routerLink]="['/courses', matricula.cursoId, 'tasks']" class="btn btn-primary">Ver Tarefas</a>
+          <button class="btn btn-danger" (click)="onCancelEnrollment(matricula.id!)">Cancelar Matrícula</button>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="enrolledCourses.length === 0" class="no-courses">
+      <p>Você não está matriculado em nenhum curso ainda.</p>
+    </div>
+  </div>
+
+  <div class="available-courses">
+    <h2>Cursos Disponíveis</h2>
+    <p *ngIf="enrolledCourses.length >= 3" class="warning">
+      Você atingiu o limite máximo de 3 cursos matriculados.
+    </p>
+
+    <div class="courses-grid" *ngIf="availableCourses.length > 0">
+      <div *ngFor="let course of availableCourses" class="course-card">
+        <h3>{{ course.nome }}</h3>
+        <p>{{ course.descricao }}</p>
+        <div class="course-dates">
+          <p><strong>Data de Início:</strong> {{ course.dataInicio | date:'dd/MM/yyyy' }}</p>
+          <p><strong>Data de Fim:</strong> {{ course.dataFim | date:'dd/MM/yyyy' }}</p>
+        </div>
+        <div class="course-actions">
+          <button 
+            class="btn btn-primary" 
+            (click)="onEnroll(course.id!)"
+            [disabled]="enrolledCourses.length >= 3"
+          >
+            Matricular
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="availableCourses.length === 0" class="no-courses">
+      <p>Nenhum curso disponível para matrícula no momento.</p>
+    </div>
+  </div>
+
+  <div class="alert alert-danger" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+</div>
